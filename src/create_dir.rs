@@ -8,3 +8,8 @@ pub fn create() {
         fs::create_dir_all("/opt/easy_clean").unwrap();
     }
 }
+
+pub fn files(folder: &str) {
+    let path = format!("/opt/easy_clean/{}", folder);
+    fs::create_dir_all(path).unwrap();
+}

@@ -3,6 +3,11 @@ mod create_dir;
 
 use std::env;
 
+fn start() {
+   file::search();
+   create_dir::create();
+}
+
 fn main() {
     let args: Vec<String> = env::args().collect();
     if args.len() <2 {
@@ -10,9 +15,7 @@ fn main() {
     }
 
     if args[1] == "scan" {
-        println!("в разработке!");
+        start();
     }
-
-   //file::search();
-   //create_dir::create();
 }
+

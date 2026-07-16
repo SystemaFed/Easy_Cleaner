@@ -1,6 +1,8 @@
 use std::fs;
 use colored::Colorize;
 
+use crate::create_dir;
+
 pub fn search() {
     let entries = fs::read_dir("/root/").unwrap();
 
@@ -17,6 +19,7 @@ pub fn search() {
             println!("{} {}", "Это файлик:".blue(), path.display());
 
             if let Some(extension) = path.extension() {
+                create_dir::files(&extension.to_string_lossy());
                 println!("Расширение: {}", extension.to_string_lossy());
             } else {
                 println!("Расширения нет");
