@@ -1,5 +1,6 @@
 mod file;
 mod create_dir;
+mod error;
 
 use std::env;
 

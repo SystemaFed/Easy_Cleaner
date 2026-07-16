@@ -2,12 +2,13 @@ use std::fs;
 use colored::Colorize;
 
 use crate::create_dir;
+use crate::error;
 
 pub fn search() {
-    let entries = fs::read_dir("/root/").unwrap();
+    let entries = error::handle(fs::read_dir("/root/"));
 
     for entry in entries {
-        let path = entry.unwrap().path();
+        let path = error::handle(entry).path();
 
         if let Some(name) = path.file_name() {
             if name.to_string_lossy().starts_with(".") {
