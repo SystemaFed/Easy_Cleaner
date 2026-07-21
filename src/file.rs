@@ -7,24 +7,31 @@ use crate::error;
 pub fn search() {
     let entries = error::handle(fs::read_dir("/root/"));
 
-    for entry in entries {
-        let path = error::handle(entry).path();
+    let entries: Vec<_> = entries.collect();
 
-        if let Some(name) = path.file_name() {
-            if name.to_string_lossy().starts_with(".") {
-                continue;
+    entries.iter()
+        .filter_map(|entry| match entry {
+            Ok(entry) => Some(entry.path()),
+            Err(e) => {
+                eprintln!("Ошибка: {e}");
+                None
             }
-        }
-
-        if path.is_file() {
+        })
+        .filter(|path| {
+            path.file_name()
+                .map(|name| !name.to_string_lossy().starts_with("."))
+                .unwrap_or(true)
+        })
+        .filter(|path| path.is_file())
+        .for_each(|path| {
             println!("{} {}", "Это файлик:".blue(), path.display());
-
-            if let Some(extension) = path.extension() {
-                create_dir::files(&extension.to_string_lossy());
-                println!("Расширение: {}", extension.to_string_lossy());
-            } else {
-                println!("Расширения нет");
+            
+            match path.extension() {
+                Some(ext) => {
+                    create_dir::files(&ext.to_string_lossy());
+                    println!("Расширение: {}", ext.to_string_lossy());
+                },
+                None => println!("Расширения нет"),
             }
-        }
-    }
+        });
 }
