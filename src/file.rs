@@ -4,11 +4,13 @@ use colored::Colorize;
 use crate::create_dir;
 use crate::error;
 
-pub fn search() {
-    let entries = error::handle(fs::read_dir("/root/"));
-
+pub fn search(dir: &str) {
+    let entries: fs::ReadDir = error::handle(fs::read_dir(dir));
+    
     let entries: Vec<_> = entries.collect();
-
+    
+    println!("📂 Сканируем: {dir}");
+    
     entries.iter()
         .filter_map(|entry| match entry {
             Ok(entry) => Some(entry.path()),
@@ -24,14 +26,14 @@ pub fn search() {
         })
         .filter(|path| path.is_file())
         .for_each(|path| {
-            println!("{} {}", "Это файлик:".blue(), path.display());
+            println!("{} {}", "📄 Файлик:".blue(), path.display());
             
             match path.extension() {
                 Some(ext) => {
                     create_dir::files(&ext.to_string_lossy());
-                    println!("Расширение: {}", ext.to_string_lossy());
+                    println!("   Расширение: {}", ext.to_string_lossy().green());
                 },
-                None => println!("Расширения нет"),
+                None => println!("   Расширения нет"),
             }
         });
 }
